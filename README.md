@@ -1,5 +1,7 @@
 # status-pulse
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Modern open-source public service status page and incident communication portal built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**.
 
 [![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
