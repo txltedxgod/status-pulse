@@ -1,53 +1,41 @@
 # status-pulse
 
-> Modern open-source public service status page and incident communication portal built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**.
+[English](README.md) · [Українська](README.uk.md)
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?style=flat-square&logo=typescript)](https://typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v3-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)](https://docker.com)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
-
-`#status-page` `#incident-management` `#nextjs` `#react` `#typescript` `#tailwindcss` `#devops` `#fullstack`
+Service status dashboard and incident feed built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**.
 
 ---
 
 ## Features
 
-- **Component Health Overview:** Visual operational status badges across all services and infrastructure components.
-- **60-Day Interactive Uptime Bar:** Visual day-by-day availability percentage breakdown with color-coded degradation indicators.
-- **Incident Timeline & Updates:** Chronological incident communication feed with timestamped investigation milestones.
-- **Public Status API:** Built-in cached JSON endpoint (`/api/status`) for automated consumption by third-party health checkers.
-- **Sleek Dark Theme:** Modern glassmorphism UI styled with Tailwind CSS.
+- Live status polling from `GET /api/status` every 60 seconds with manual refresh, skeleton loading, and error retry state.
+- 60-day service uptime bar rendered from API history data.
+- Light theme by default with dark theme toggle, plus English (`en`) and Ukrainian (`uk`) UI localization persisted in `localStorage`.
 
 ## Quick Start
-
-### Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Navigate to `http://localhost:3000` in your browser.
+Open `http://localhost:3000`.
 
 ### Docker
 
 ```bash
 docker build -t status-pulse .
-docker run -d -p 3000:3000 status-pulse
+docker run --rm -p 3000:3000 status-pulse
 ```
 
-## API
+## Testing & Build
 
-`GET /api/status` returns:
-
-```json
-{
-  "status": "operational",
-  "updated_at": "2026-08-16T22:00:00Z",
-  "services": [
-    { "name": "Core API Gateway", "status": "operational", "uptime_percentage": 99.98 }
-  ]
-}
+```bash
+npm test
+npx tsc --noEmit
+npm run build
 ```
+
+## License
+
+[MIT](LICENSE)
