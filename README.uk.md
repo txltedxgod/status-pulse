@@ -2,38 +2,59 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/status-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/status-pulse/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Сторінка статусу сервісів і стрічка інцидентів на **Next.js 14 (App Router)**, **TypeScript** та **Tailwind CSS**.
+
+## Ключові особливості
+
+- **Чітка структура на TypeScript** — основні компоненти зосереджені в `Dockerfile`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
 
 ---
 
-## Можливості
+## Архітектура
 
-- Автоматичне опитування `GET /api/status` кожні 60 секунд із ручним оновленням, skeleton-завантаженням та повторною спробою в разі помилки.
-- 60-денна шкала доступності сервісів на основі даних історії з API.
-- Світла тема за замовчуванням із перемикачем темної теми, а також локалізація інтерфейсу (`en` / `uk`) зі збереженням у `localStorage`.
+```mermaid
+flowchart LR
+    CLI[Клієнт / HTTP] --> API[FastAPI / Точка входу]
+    API --> SVC[Основна логіка та сховище]
+```
+
+## Структура проєкту
+
+```text
+Dockerfile
+app/ (api, globals.css, layout.tsx, page.tsx)
+components/ (IncidentTimeline.tsx, ServiceCard.tsx, UptimeBar.tsx)
+next.config.mjs
+package-lock.json
+package.json
+postcss.config.js
+public/
+tailwind.config.js
+tests/ (status.test.mjs)
+tsconfig.json
+```
 
 ## Швидкий старт
 
 ```bash
 npm install
-npm run dev
+npm run build
 ```
-
-Відкрийте `http://localhost:3000`.
 
 ### Docker
 
 ```bash
 docker build -t status-pulse .
-docker run --rm -p 3000:3000 status-pulse
 ```
 
-## Тестування та збірка
+## Тестування
 
 ```bash
 npm test
-npx tsc --noEmit
-npm run build
 ```
 
 ## Ліцензія

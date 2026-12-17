@@ -2,38 +2,59 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/status-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/status-pulse/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Service status dashboard and incident feed built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**.
+
+## Highlights
+
+- **Focused TypeScript codebase** — structured around `Dockerfile`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
 
 ---
 
-## Features
+## Architecture
 
-- Live status polling from `GET /api/status` every 60 seconds with manual refresh, skeleton loading, and error retry state.
-- 60-day service uptime bar rendered from API history data.
-- Light theme by default with dark theme toggle, plus English (`en`) and Ukrainian (`uk`) UI localization persisted in `localStorage`.
+```mermaid
+flowchart LR
+    CLI[Client / HTTP] --> API[FastAPI / App Entrypoint]
+    API --> SVC[Core Logic & Storage]
+```
 
-## Quick Start
+## Project layout
+
+```text
+Dockerfile
+app/ (api, globals.css, layout.tsx, page.tsx)
+components/ (IncidentTimeline.tsx, ServiceCard.tsx, UptimeBar.tsx)
+next.config.mjs
+package-lock.json
+package.json
+postcss.config.js
+public/
+tailwind.config.js
+tests/ (status.test.mjs)
+tsconfig.json
+```
+
+## Quick start
 
 ```bash
 npm install
-npm run dev
+npm run build
 ```
-
-Open `http://localhost:3000`.
 
 ### Docker
 
 ```bash
 docker build -t status-pulse .
-docker run --rm -p 3000:3000 status-pulse
 ```
 
-## Testing & Build
+## Testing
 
 ```bash
 npm test
-npx tsc --noEmit
-npm run build
 ```
 
 ## License
